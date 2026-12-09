@@ -94,7 +94,7 @@ export default function ResumeModal({ isOpen, onClose, onTriggerToast }: ResumeM
             </div>
             <div className="font-label-mono text-xs text-on-surface-variant mt-2 md:mt-0 text-left md:text-right">
               <div>hkbharti77@gmail.com</div>
-              <div>+91 7050047159 · New Delhi, India</div>
+              <div>New Delhi, India</div>
             </div>
           </div>
 

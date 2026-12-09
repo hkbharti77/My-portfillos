@@ -5,6 +5,7 @@ import ResumeModal from './components/ResumeModal';
 import ScheduleSyncModal from './components/ScheduleSyncModal';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import ScrollProgressBar from './components/ScrollProgressBar';
+import WhatsappBotWidget from './components/WhatsappBotWidget';
 import WorkView from './views/WorkView';
 import EngineeringView from './views/EngineeringView';
 import ExperienceView from './views/ExperienceView';
@@ -266,6 +267,11 @@ export default function App() {
 
       {/* Cookie Consent Banner (Navigates directly to dedicated pages without modals) */}
       <CookieConsentBanner onTabChange={handleTabChange} />
+
+      {/* Floating WhatsApp AI Assistant Bot */}
+      <div className="focus-hide">
+        <WhatsappBotWidget />
+      </div>
 
       {/* Floating Focus Mode Banner / Exit Pill */}
       {isReadingMode && (
