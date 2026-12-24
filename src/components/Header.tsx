@@ -61,7 +61,10 @@ export default function Header({
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-50 bg-surface/85 backdrop-blur-xl border-b border-surface-variant/40 shadow-[0_1px_12px_rgba(0,0,0,0.03)] transition-colors duration-200">
+      <header
+        className="fixed left-0 w-full z-50 bg-surface/85 backdrop-blur-xl border-b border-surface-variant/40 shadow-[0_1px_12px_rgba(0,0,0,0.03)] transition-[top,background-color] duration-200"
+        style={{ top: 'var(--portfolio-banner-offset, 0px)' }}
+      >
         <div className="h-20 w-full px-margin-mobile lg:px-margin flex items-center justify-between max-w-7xl mx-auto gap-3 sm:gap-4">
           {/* Brand identity & architectural monogram */}
           <button
@@ -264,7 +267,8 @@ export default function Header({
       {/* Backdrop overlay for mobile drawer */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 top-20 bg-black/40 backdrop-blur-xs z-40 lg:hidden animate-fade-in"
+          className="fixed inset-x-0 bottom-0 bg-black/40 backdrop-blur-xs z-40 lg:hidden animate-fade-in"
+          style={{ top: 'calc(5rem + var(--portfolio-banner-offset, 0px))' }}
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HeroThreeCanvas from '../components/HeroThreeCanvas';
+import NewYearBadge from '../components/NewYearBadge';
 import type { ProjectCategory, TabType } from '../types';
 import { ArrowDown, Download, ArrowRight, Calendar, Mic, Sparkles, Layers, Search, Terminal, FileCheck, Activity, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
@@ -23,11 +24,12 @@ export default function WorkView({ onTabChange, onOpenResume, onTriggerToast, on
       {/* Top Curatorial Ticker & Context Bar */}
       <section className="focus-hide w-full px-margin-mobile lg:px-margin pt-space-lg pb-space-sm border-b-0 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-space-sm font-label-mono text-xs uppercase tracking-widest text-on-surface-variant">
-          <div className="flex items-center gap-space-sm">
+          <div className="flex flex-wrap items-center gap-space-sm">
             <span className="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse" />
             <span className="text-on-surface font-semibold">Active Dispatch — Portfolio Volume 04</span>
             <span className="hidden sm:inline text-outline-variant">/</span>
             <span className="hidden sm:inline">Systems Architect &amp; Applied AI</span>
+            <NewYearBadge />
           </div>
           <div className="flex items-center gap-space-md">
             <span>Location: New Delhi / Remote</span>

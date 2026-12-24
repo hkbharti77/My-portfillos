@@ -1,4 +1,5 @@
 import type { TabType } from '../types';
+import { useCampaignStatus } from '../hooks/useCampaignStatus';
 
 interface FooterProps {
   onTabChange?: (tab: TabType) => void;
@@ -6,6 +7,7 @@ interface FooterProps {
 }
 
 export default function Footer({ onTabChange }: FooterProps) {
+  const { istYear } = useCampaignStatus();
   return (
     <footer className="w-full bg-surface-container-low mt-space-xl border-t border-surface-variant/40">
       <div className="w-full max-w-7xl mx-auto px-margin-mobile lg:px-margin py-space-xl flex flex-col gap-space-lg">
@@ -92,7 +94,7 @@ export default function Footer({ onTabChange }: FooterProps) {
         {/* Bottom imprint with statutory legal links */}
         <div className="flex flex-col sm:flex-row items-center justify-between pt-space-lg border-t border-surface-variant/40 font-label-mono text-xs text-on-surface-variant gap-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <p>© {new Date().getFullYear()} Himanshu Bharti. All rights reserved.</p>
+            <p>© {istYear} Himanshu Bharti. All rights reserved.</p>
             <span className="text-outline-variant hidden sm:inline">·</span>
             <button
               onClick={() => onTabChange?.('privacy')}

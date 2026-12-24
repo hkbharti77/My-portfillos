@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import NewYearAnnouncement from './components/NewYearAnnouncement';
 import ResumeModal from './components/ResumeModal';
 import ScheduleSyncModal from './components/ScheduleSyncModal';
 import CookieConsentBanner from './components/CookieConsentBanner';
@@ -166,6 +167,9 @@ export default function App() {
       {/* Viewport Scroll Progress Indicator */}
       <ScrollProgressBar />
 
+      {/* CMS-Driven Slim Festival Announcement Bar (Zero Popup on Portfolio) */}
+      <NewYearAnnouncement onTabChange={handleTabChange} />
+
       {/* Global Navigation Header */}
       <Header
         activeTab={activeTab}
@@ -178,7 +182,10 @@ export default function App() {
       />
 
       {/* Main Broadside Content with smooth view transition */}
-      <main className="w-full pt-20 flex-1 overflow-x-hidden">
+      <main
+        className="w-full flex-1 overflow-x-hidden transition-[padding-top] duration-150"
+        style={{ paddingTop: 'calc(5rem + var(--portfolio-banner-offset, 0px))' }}
+      >
         <div key={activeTab} className="w-full broadsheet-view-transition">
           {activeTab === 'work' && (
             <WorkView
